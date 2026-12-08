@@ -48,8 +48,8 @@ class MobileUiCreateCommand extends MainMakeCommand implements PromptsForMissing
 
         $this->starterKit = $this->argument('type') ?? select(
             label: 'Select a starter kit',
-            options: ['blade' => 'Blade Templating'],
-            default: 'blade',
+            options: ['native-ui' => 'Native UI', 'mobile-ui' => 'Mobile UI'],
+            default: 'native-ui',
         );
 
         if ($files->isDirectory($path)) {
@@ -74,8 +74,9 @@ class MobileUiCreateCommand extends MainMakeCommand implements PromptsForMissing
     public function getStub(): string
     {
         $stub = match ($this->starterKit) {
-            // 'vue' => 'vue-mobile-ui',
-            default => $this->parentMobileUi ? 'blade-mobile-ui' : 'mobile-ui',
+            'mobile-ui' => 'mobile-ui',
+            'native-ui' => 'native-ui',
+            default => 'native-ui',
         };
 
         return Helper::joinPaths([dirname(__DIR__, 2), 'stubs', $stub]);

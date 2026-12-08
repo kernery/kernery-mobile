@@ -72,8 +72,8 @@ class MainServiceProvider extends ServiceProvider
             ->loadRoutes()
             ->loadMigrations()
             ->publishAssets();
-
-        app('blade.compiler')->anonymousComponentPath($this->getViewsPath() . '/components', 'app');
+            
+        //app('blade.compiler')->anonymousComponentPath($this->getViewsPath() . '/components', 'app');
 
         $this->overridePackagesConfigs();
 
