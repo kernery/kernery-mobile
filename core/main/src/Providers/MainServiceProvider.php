@@ -25,6 +25,7 @@ use Kernery\Main\Supports\ServiceProvider;
 use Kernery\Main\Traits\LoadAndPublishDataTrait;
 use Kernery\Setting\Providers\SettingServiceProvider;
 use Kernery\Setting\Supports\SecureSetting;
+use Native\Mobile\Facades\Device;
 
 class MainServiceProvider extends ServiceProvider
 {
@@ -77,6 +78,8 @@ class MainServiceProvider extends ServiceProvider
 
         $this->overridePackagesConfigs();
 
+        $this->usePhoneTimezone();
+
         $this->app->booted(function () {
             do_action(INIT_APP_ACTION);
         });
@@ -127,6 +130,22 @@ class MainServiceProvider extends ServiceProvider
     protected function getMainConfig(): array
     {
         return $this->getConfig()->get('core.main.general', []);
+    }
+
+    /**
+     * On device, show and store times in the phone's own timezone instead of UTC.
+     * Off device (tests, artisan) there is no phone, so the config default stays.
+     */
+    private function usePhoneTimezone(): void
+    {
+        $timezone = Device::getTimezone();
+
+        if ($timezone === null) {
+            return;
+        }
+
+        config(['app.timezone' => $timezone]);
+        date_default_timezone_set($timezone);
     }
 
     protected function getConfig(): Repository
