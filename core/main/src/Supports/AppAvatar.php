@@ -193,7 +193,7 @@ class AppAvatar
         if (! $driver) {
             $driver = GdDriver::class;
 
-            if ($this->getImageProcessingLibrary() === 'imagick' && extension_loaded('imagick')) {
+            if (extension_loaded('imagick')) {
                 $driver = ImagickDriver::class;
             }
         }
@@ -332,7 +332,7 @@ class AppAvatar
             return (new self)->create($name)->toBase64();
         } catch (Throwable $e) {
 
-            throw new Exception($e->getMessage(), $e->getCode(), $e);
+            throw $e;
         }
     }
 }
