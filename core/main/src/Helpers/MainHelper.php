@@ -125,7 +125,7 @@ class MainHelper
     {
         $prefix = config('core.main.general.default_page');
 
-        if (! $prefix && class_exists('MobileUI')) {
+        if (! $prefix && class_exists('NativeUI')) {
             return 'homepage';
         }
 

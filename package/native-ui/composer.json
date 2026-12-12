@@ -1,0 +1,32 @@
+{
+    "name": "kernery/native-ui",
+    "description": "Native UI package for kernery core which helps to keep environment ui tidy and accessible.",
+    "type": "package",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Kernery"
+        }
+    ],
+    "require": {
+        "kernery/mobile": "*@dev"
+    },
+    "require-dev": {},
+    "autoload": {
+        "psr-4": {
+            "Kernery\\NativeUi\\": "src"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Kernery\\NativeUi\\Providers\\NativeUiServiceProvider",
+                "Kernery\\NativeUi\\Providers\\RouteServiceProvider"
+            ]
+        },
+        "aliases": {
+            "NativeUi": "Kernery\\NativeUi\\Facades\\NativeUi",
+            "NativeUiManager": "Kernery\\NativeUi\\Facades\\Manager"
+        }
+    }
+}

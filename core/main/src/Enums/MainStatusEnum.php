@@ -7,15 +7,15 @@ use Kernery\Main\Facades\Html;
 use Kernery\Main\Supports\Enum;
 
 /**
- * @method static MainStatusEnum DRAFT()
- * @method static MainStatusEnum PUBLISHED()
+ * @method static MainStatusEnum INACTIVE()
+ * @method static MainStatusEnum ACTIVE()
  * @method static MainStatusEnum PENDING()
  */
 class MainStatusEnum extends Enum
 {
-    public const PUBLISHED = 'published';
+    public const ACTIVE = 'published';
 
-    public const DRAFT = 'draft';
+    public const INACTIVE = 'inactive';
 
     public const PENDING = 'pending';
 
@@ -24,9 +24,9 @@ class MainStatusEnum extends Enum
     public function toHtml(): string | HtmlString
     {
         return match ($this->value) {
-            self::DRAFT => Html::tag('span', self::DRAFT()->label(), ['class' => 'badge bg-secondary text-secondary-fg']),
-            self::PENDING => Html::tag('span', self::PENDING()->label(), ['class' => 'badge bg-warning text-warning-fg']),
-            self::PUBLISHED => Html::tag('span', self::PUBLISHED()->label(), ['class' => 'badge bg-success text-success-fg']),
+            self::INACTIVE => Html::tag('span', self::INACTIVE()->label()),
+            self::PENDING => Html::tag('span', self::PENDING()->label()),
+            self::ACTIVE => Html::tag('span', self::ACTIVE()->label()),
             default => parent::toHtml(),
         };
     }

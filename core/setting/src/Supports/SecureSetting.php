@@ -14,7 +14,7 @@ abstract class SecureSetting
     protected bool $loaded = false;
 
     protected array $guard = [
-        'mobile-ui',
+        'native-ui',
     ];
 
     public function get(string | array $key, mixed $default = null): mixed

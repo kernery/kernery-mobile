@@ -13,6 +13,7 @@ use Kernery\Main\Events\FinishedSeederEvent;
 use Kernery\Main\Events\SeederPrepared;
 use Kernery\Main\Facades\MainHelper;
 use Kernery\Setting\Facades\SecureSetting;
+use Kernery\Setting\Facades\Setting;
 
 class MainSeeder extends Seeder
 {
@@ -62,11 +63,11 @@ class MainSeeder extends Seeder
     public function prepareRun(): void
     {
 
-        SecureSetting::newQuery()->truncate();
+        Setting::newQuery()->truncate();
 
-        SecureSetting::forgetAll();
+        Setting::forgetAll();
 
-        SecureSetting::save();
+        Setting::save();
 
         SeederPrepared::dispatch();
     }
@@ -123,9 +124,9 @@ class MainSeeder extends Seeder
 
     protected function saveSettings(array $settings): void
     {
-        SecureSetting::delete(array_keys($settings));
+        Setting::delete(array_keys($settings));
 
-        SecureSetting::forceSet($settings)->save();
+        Setting::forceSet($settings)->save();
     }
 
     protected function getMainPath(): ?string

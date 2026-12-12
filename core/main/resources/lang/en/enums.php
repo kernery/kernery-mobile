@@ -2,8 +2,8 @@
 
 return [
     'statuses' => [
-        'draft' => 'Draft',
+        'inactive' => 'Inactive',
         'pending' => 'Pending',
-        'published' => 'Published',
+        'active' => 'Active',
     ],
 ];
