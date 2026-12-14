@@ -39,7 +39,7 @@ class Handler extends ExceptionHandler
                     ->setCode($e->getCode())
                     ->setMessage($e->getMessage());
             case $e instanceof NotFoundHttpException:
-                if (config('core.main.general.redirect_404_to_homepage', false) == true) {
+                if (config('core.main.general.app_redirect_404_to_homepage', false) == true) {
                     return redirect(url('/'));
                 }
 
@@ -80,21 +80,6 @@ class Handler extends ExceptionHandler
     protected function getErrorFilePath(Throwable $e): string
     {
         return ltrim(str_replace(base_path(), '', $e->getFile()), '/') . ':' . $e->getLine();
-    }
-
-    protected function getHttpExceptionView(HttpExceptionInterface $e)
-    {
-        $defaultView = parent::getHttpExceptionView($e);
-
-        if (app()->runningInConsole() || request()->wantsJson() || request()->expectsJson()) {
-            return $defaultView;
-        }
-
-        if (view()->exists($view = 'core/main::errors.' . $e->getStatusCode())) {
-            return $view;
-        }
-
-        return apply_filters(GET_HTTP_EXCEPTION_VIEW, $defaultView, $e);
     }
 
     protected function unauthenticated($request, AuthenticationException $exception)

@@ -24,7 +24,6 @@ use Kernery\Main\Supports\Filter;
 use Kernery\Main\Supports\ServiceProvider;
 use Kernery\Main\Traits\LoadAndPublishDataTrait;
 use Kernery\Setting\Providers\SettingServiceProvider;
-use Kernery\Setting\Supports\SecureSetting;
 use Native\Mobile\Facades\Device;
 
 class MainServiceProvider extends ServiceProvider
@@ -56,7 +55,7 @@ class MainServiceProvider extends ServiceProvider
 
         $this->prepareAliasesIfMissing();
 
-        config()->set(['session.cookie' => config('core.main.general.project_name')]);
+        config()->set(['session.cookie' => config('core.main.general.app_name')]);
 
         $this->overrideDefaultConfigs();
 
@@ -69,11 +68,9 @@ class MainServiceProvider extends ServiceProvider
             ->loadAndPublishViews()
             ->loadAnonymousComponents()
             ->loadAndPublishTranslations()
-            ->loadRoutes()
-            ->loadMigrations()
-            ->publishAssets();
+            ->loadMigrations();
             
-        //app('blade.compiler')->anonymousComponentPath($this->getViewsPath() . '/components', 'app');
+        app('blade.compiler')->anonymousComponentPath($this->getViewsPath() . '/native/components', 'app');
 
         $this->overridePackagesConfigs();
 
@@ -160,7 +157,6 @@ class MainServiceProvider extends ServiceProvider
             'app.debug_blacklist' => [
                 '_ENV' => [
                     'APP_KEY',
-                    'ADMIN_DIR',
                     'DB_DATABASE',
                     'DB_USERNAME',
                     'DB_PASSWORD',
@@ -171,7 +167,6 @@ class MainServiceProvider extends ServiceProvider
                 ],
                 '_SERVER' => [
                     'APP_KEY',
-                    'ADMIN_DIR',
                     'DB_DATABASE',
                     'DB_USERNAME',
                     'DB_PASSWORD',
@@ -183,26 +178,8 @@ class MainServiceProvider extends ServiceProvider
                 '_POST' => [
                     'password',
                 ],
-            ],
-            'debugbar.enabled' => $this->app->hasDebugModeEnabled() &&
-                ! $this->app->runningInConsole() &&
-                ! $this->app->environment(['testing', 'production']),
-            'debugbar.capture_ajax' => false,
-            'debugbar.remote_sites_path' => '',
+            ]
         ]);
-
-        if (
-            ! $config->has('logging.channels.deprecations')
-            && $this->app->environment('local')
-            && $this->app->hasDebugModeEnabled()
-        ) {
-            $config->set([
-                'logging.channels.deprecations' => [
-                    'driver' => 'single',
-                    'path' => storage_path('logs/php-deprecation-warnings.log'),
-                ],
-            ]);
-        }
 
         if (
             $this->app->environment('local')
@@ -212,7 +189,7 @@ class MainServiceProvider extends ServiceProvider
                 'database.connections' => [
                     'sqlite' => [
                         'driver' => 'sqlite',
-                        'database' => config('core.main.config.general.default_database_directory', db_path('database.sqlite')),
+                        'database' => config('core.main.config.general.database_directory'),
                     ],
                 ],
             ]);
@@ -223,20 +200,8 @@ class MainServiceProvider extends ServiceProvider
     protected function overridePackagesConfigs(): void
     {
         $config = $this->getConfig();
-        /**
-         * @var SecureSetting $setting
-         */
-        $setting = app(SecureSetting::class);
 
         $baseConfig = $this->getMainConfig();
-
-        $config->set([
-            'purifier.settings' => [
-                ...$config->get('purifier.settings', []),
-                ...Arr::get($baseConfig, 'purifier', []),
-            ],
-            'ziggy.except' => ['debugbar.*'],
-        ]);
     }
 
     protected function registerRouteMacros(): void

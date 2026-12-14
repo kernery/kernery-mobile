@@ -10,7 +10,6 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Kernery\Main\Exceptions\MissingCURLExtensionException;
-use Kernery\Main\Supports\ValueObjects\AppProject;
 
 /**
  * @readonly
@@ -25,10 +24,12 @@ final class ApiClient
 
     private string $appVersion = '1.0.0';
 
+    private string $apiPrefix = 'api/v1';
+
     public function __construct(
-        private readonly Filesystem $files,
+        private readonly Filesystem $files
     ) {
-        $this->coreDataFilePath = core_path('main/api.json');
+        $this->coreDataFilePath = ui_path('api.json');
         $this->parseDataFromCoreDataFile();
     }
 
@@ -42,30 +43,16 @@ final class ApiClient
         return $this->appVersion;
     }
 
-    private function parseAppUpdateResponse(Response $response): AppProject | false
-    {
-        $data = $response->json();
-
-        if ($response->ok() && Arr::get($data, 'status')) {
-            return new AppProject(
-                Arr::get($data, 'update_id'),
-                Arr::get($data, 'version'),
-                Carbon::createFromFormat('Y-m-d', Arr::get($data, 'release_date')),
-            );
-        }
-
-        return false;
-    }
-
-    public function getLatestVersion(): AppProject | false
+    public function getLatestVersion(): Response
     {
         $response = $this->createRequest('check_update', [
             'product_id' => $this->appId,
             'current_version' => '0.0.0',
         ]);
 
-        return $this->parseAppUpdateResponse($response);
+        return $response;
     }
+
 
     public function getCoreFileData(): array
     {
@@ -82,11 +69,11 @@ final class ApiClient
             throw new MissingCURLExtensionException;
         }
 
-        $request = Http::baseUrl(ltrim($this->apiBaseUrl, '/') . '/api')
+        $request = Http::baseUrl(ltrim($this->apiBaseUrl, '/') . $this->apiPrefix)
             ->withHeaders([
-                'X-APP-ID' => $this->appId,
-                'X-APP-IP' => $this->getClientIpAddress(),
-                'X-APP-VERSION' => $this->appVersion,
+                'X-APP-ID' => $this->appId ?: '',
+                'X-APP-IP' => $this->getClientIpAddress() ?: '',
+                'X-APP-VERSION' => $this->appVersion ?: '',
             ])
             ->asJson()
             ->acceptJson()
@@ -108,9 +95,15 @@ final class ApiClient
         }
 
         $data = $this->getCoreFileData();
+
         $this->appId = Arr::get($data, 'appId', '');
         $this->apiBaseUrl = Arr::get($data, 'apiBaseUrl', '');
         $this->appVersion = Arr::get($data, 'appVersion', $this->appVersion);
+        $this->apiPrefix = Arr::get($data, 'apiPrefix', '');
+    }
+
+    private function pollRequest(){
+        
     }
 
     private function getClientIpAddress(): string

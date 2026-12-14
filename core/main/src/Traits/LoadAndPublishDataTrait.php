@@ -145,7 +145,7 @@ trait LoadAndPublishDataTrait
     protected function loadAnonymousComponents(): self
     {
         Blade::anonymousComponentPath(
-            $this->getViewsPath() . '/components',
+            $this->getViewsPath() . '/native/components',
             str_replace('/', '-', $this->namespace)
         );
 

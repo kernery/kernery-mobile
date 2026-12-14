@@ -10,7 +10,7 @@ class MiscHelper
 {
     public function registerRoutes(
         Closure | callable $closure,
-        array $middleware = ['web', 'core', 'mobile']
+        array $middleware = ['web', 'core']
     ): RouteRegistrar {
         return Route::middleware($middleware)->group(fn () => $closure());
     }

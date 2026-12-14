@@ -12,7 +12,6 @@ use Illuminate\Support\Traits\Conditionable;
 use Kernery\Main\Events\FinishedSeederEvent;
 use Kernery\Main\Events\SeederPrepared;
 use Kernery\Main\Facades\MainHelper;
-use Kernery\Setting\Facades\SecureSetting;
 use Kernery\Setting\Facades\Setting;
 
 class MainSeeder extends Seeder

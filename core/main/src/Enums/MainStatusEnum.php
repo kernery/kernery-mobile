@@ -13,7 +13,7 @@ use Kernery\Main\Supports\Enum;
  */
 class MainStatusEnum extends Enum
 {
-    public const ACTIVE = 'published';
+    public const ACTIVE = 'active';
 
     public const INACTIVE = 'inactive';
 

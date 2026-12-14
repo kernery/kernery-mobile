@@ -2,5 +2,5 @@
     "appId": "2BA32458E",
     "appVersion": "1.0.0",
     "apiBaseUrl": "https://api.kernery.com/",
-    "minimumPhpVersion": "8.3.0"
+    "apiPrefix": "api/v1"
 }
