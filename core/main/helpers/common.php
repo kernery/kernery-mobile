@@ -1,6 +1,6 @@
 <?php
 
-use Kernery\Main\Supports\ApiClient;
+use Kernery\Main\Supports\AppClient;
 
 if (! function_exists('mobile_path')) {
     function mobile_path(?string $path = null): string
@@ -36,7 +36,7 @@ if (! function_exists('get_app_version')) {
     function get_app_version(): string
     {
         try {
-            return ApiClient::make()->version();
+            return AppClient::make()->version();
         } catch (Throwable) {
             return '0.0.0';
         }

@@ -20,13 +20,11 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Kernery\\NativeUi\\Providers\\NativeUiServiceProvider",
-                "Kernery\\NativeUi\\Providers\\RouteServiceProvider"
+
             ]
         },
         "aliases": {
-            "NativeUi": "Kernery\\NativeUi\\Facades\\NativeUi",
-            "NativeUiManager": "Kernery\\NativeUi\\Facades\\Manager"
+
         }
     }
 }

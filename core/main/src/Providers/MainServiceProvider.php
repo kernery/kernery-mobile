@@ -182,14 +182,14 @@ class MainServiceProvider extends ServiceProvider
         ]);
 
         if (
-            $this->app->environment('local')
+            $this->app->environment('local') || $this->app->environment('production')
         ) {
             $config->set([
                 'database.default' => 'sqlite',
                 'database.connections' => [
                     'sqlite' => [
                         'driver' => 'sqlite',
-                        'database' => config('core.main.config.general.database_directory'),
+                        'database' => env('APP_DATABASE_DIRECTORY', database_path('database.sqlite')),
                     ],
                 ],
             ]);

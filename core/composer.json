@@ -1,6 +1,6 @@
 {
     "name": "kernery/mobile",
-    "description": "Lightweight battery-included core for building mobile apps with NativePHP",
+    "description": "Lightweight battery-included core for building native mobile apps with NativePHP",
     "keywords": [
         "laravel",
         "kernery",
@@ -9,13 +9,13 @@
         "laravel mobile apps",
         "php mobile apps"
     ],
-    "homepage": "https://docs.kernery.com",
+    "homepage": "https://apps.kernery.com",
     "type": "project",
     "license": "MIT",
     "authors": [
         {
             "name": "Jade Sass",
-            "email": "contact-jade@kernery.com"
+            "email": "contactjade@kernery.com"
         }
     ],
     "minimum-stability": "dev",
@@ -28,8 +28,9 @@
         "nativephp/mobile-ui": "^0.9.0",
         "wikimedia/composer-merge-plugin": "^2.1.0",
         "intervention/image": "^3.4",
-        "kernery/mobile-ui": "*@dev",
-        "kernery/dev-tool": "*@dev"
+        "kernery/dev-tool": "*@dev",
+        "kernery/assets": "*@dev",
+        "kernery/native-ui": "*@dev"
     },
     "require-dev": {
         "laravel/pint": "^1.27"
