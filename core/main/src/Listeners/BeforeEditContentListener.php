@@ -11,7 +11,7 @@ class BeforeEditContentListener
     public function handle(BeforeEditContentEvent $event): void
     {
         try {
-            do_action(APP_ACTION_BEFORE_EDITING_CONTENT, $event->request, $event->data);
+            do_action(ACTION_BEFORE_EDITING_CONTENT, $event->request, $event->data);
         } catch (Exception $exception) {
             MainHelper::logError($exception);
         }

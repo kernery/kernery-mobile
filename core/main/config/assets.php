@@ -16,7 +16,7 @@ return [
                 'src' => [
                     'local' => '/core/main/js/app-bundle.js',
                 ],
-            ]*/
+            ] */
         ],
         'styles' => [
             

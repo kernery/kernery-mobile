@@ -76,28 +76,6 @@ class ClearCacheService
         $this->files->delete(App::getCachedServicesPath());
     }
 
-    public function clearPurifier(): void
-    {
-        $purifierPath = config('purifier.cachePath');
-
-        if (! $purifierPath || ! $this->files->isDirectory($purifierPath)) {
-            return;
-        }
-
-        $this->files->deleteDirectories($purifierPath);
-    }
-
-    public function clearDebugbar(): void
-    {
-        $debugbarPath = config('debugbar.storage.path');
-
-        if (! $debugbarPath || ! $this->files->isDirectory($debugbarPath)) {
-            return;
-        }
-
-        $this->files->deleteDirectories($debugbarPath);
-    }
-
     public function purgeAll(): void
     {
         $this->clearFrameworkCache();
@@ -106,7 +84,5 @@ class ClearCacheService
         $this->clearRoutesCache();
         $this->clearConfig();
         $this->clearLogs();
-        $this->clearPurifier();
-        $this->clearDebugbar();
     }
 }

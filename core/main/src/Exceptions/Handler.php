@@ -95,9 +95,9 @@ class Handler extends ExceptionHandler
 
         if (array_filter($exception->guards())) {
             $defaultException = redirect()
-                ->guest($exception->redirectTo($request) ?? (Route::has('login') ? route('login') : url('login')));
+                ->guest($exception->redirectTo($request) ?? (Route::has('public.login') ? route('public.login') : url('login')));
 
-            return apply_filters(GET_APP_UNAUTHENTICATED_RESPONSE, $defaultException, $request, $exception);
+            return apply_filters(GET_UNAUTHENTICATED_RESPONSE, $defaultException, $request, $exception);
         }
 
         return redirect()->guest(route('public.index'));

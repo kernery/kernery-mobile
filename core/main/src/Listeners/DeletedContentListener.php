@@ -16,7 +16,7 @@ class DeletedContentListener
         }
 
         try {
-            do_action(APP_ACTION_AFTER_DELETING_CONTENT, $event->screen, $event->request, $event->data);
+            do_action(ACTION_AFTER_DELETING_CONTENT, $event->screen, $event->request, $event->data);
         } catch (Exception $exception) {
             MainHelper::logError($exception);
         }

@@ -52,7 +52,6 @@
         },
         "aliases": {
                 "Action": "Kernery\\Main\\Facades\\Action",
-                "AppAppearance": "Kernery\\Main\\Facades\\AppAppearance",
                 "AppHelper": "Kernery\\Main\\Facades\\AppHelper",
                 "MainHelper": "Kernery\\Main\\Facades\\MainHelper",
                 "MiscHelper": "Kernery\\Main\\Facades\\MiscHelper",

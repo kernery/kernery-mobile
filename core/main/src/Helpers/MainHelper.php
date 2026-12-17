@@ -123,7 +123,7 @@ class MainHelper
 
     public function getAppDefaultPage(): string
     {
-        $prefix = config('core.main.general.default_page');
+        $prefix = config('core.main.general.app_home_page');
 
         if (! $prefix && class_exists('NativeUI')) {
             return 'homepage';
@@ -134,7 +134,7 @@ class MainHelper
 
     public function getAppDefaultLayout(): string
     {
-        return apply_filters(APP_FILTER_FOR_DEFAULT_LAYOUT, 'core/main::layouts.main');
+        return apply_filters(FILTER_FOR_DEFAULT_LAYOUT, 'core/main::layouts.main');
     }
 
     /**
@@ -203,7 +203,7 @@ class MainHelper
 
     public function clean(array | string | null $dirty, array | string | null $config = null): array | string | null
     {
-        if (config('core.main.general.enable_less_secure_web', false)) {
+        if (config('core.main.general.enable_less_secure_app', false)) {
             return $dirty;
         }
 
@@ -339,6 +339,6 @@ class MainHelper
 
     public function getHomepageUrl()
     {
-        return apply_filters('app_homepage_url', rescue(fn () => route('public.index'), report: false));
+        return apply_filters(APP_HOMEPAGE_URL, rescue(fn () => route('public.index'), report: false));
     }
 }
