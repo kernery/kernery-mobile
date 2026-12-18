@@ -24,10 +24,6 @@ if (! defined('MODEL_AFTER_EXECUTING_GET_QUERY')) {
     define('MODEL_AFTER_EXECUTING_GET_QUERY', 'model_after_executing_get_query');
 }
 
-if (! defined('ACTION_BEFORE_EDITING_CONTENT')) {
-    define('ACTION_BEFORE_EDITING_CONTENT', 'action_before_editing_content');
-}
-
 if (! defined('ACTION_AFTER_CREATING_CONTENT')) {
     define('ACTION_AFTER_CREATING_CONTENT', 'action_after_creating_content');
 }

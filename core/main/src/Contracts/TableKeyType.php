@@ -2,7 +2,7 @@
 
 namespace Kernery\Main\Contracts;
 
-interface MainModel
+interface TableKeyType
 {
     public static function bootHasUuidsOrIntegerIds(): void;
 

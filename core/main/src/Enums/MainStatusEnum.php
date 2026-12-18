@@ -24,9 +24,9 @@ class MainStatusEnum extends Enum
     public function toHtml(): string | HtmlString
     {
         return match ($this->value) {
-            self::INACTIVE => Html::tag('span', self::INACTIVE()->label()),
-            self::PENDING => Html::tag('span', self::PENDING()->label()),
-            self::ACTIVE => Html::tag('span', self::ACTIVE()->label()),
+            self::INACTIVE => Html::tag('native:chip', self::INACTIVE()->label()),
+            self::PENDING => Html::tag('native:chip', self::PENDING()->label()),
+            self::ACTIVE => Html::tag('native:chip', self::ACTIVE()->label()),
             default => parent::toHtml(),
         };
     }

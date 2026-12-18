@@ -3,7 +3,7 @@
 namespace Kernery\Main\Listeners;
 
 use Exception;
-use Kernery\Main\Contracts\MainModel;
+use Kernery\Main\Contracts\TableKeyType;
 use Kernery\Main\Events\DeletedContentEvent;
 use Kernery\Main\Facades\MainHelper;
 
@@ -11,7 +11,7 @@ class DeletedContentListener
 {
     public function handle(DeletedContentEvent $event): void
     {
-        if (! $event->data instanceof MainModel) {
+        if (! $event->data instanceof TableKeyType) {
             return;
         }
 

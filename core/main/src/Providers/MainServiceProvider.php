@@ -12,8 +12,8 @@ use Illuminate\Routing\Route;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Schema;
 use Kernery\Main\Exceptions\Handler;
+use Kernery\Main\Exceptions\SQLiteDatabaseConnectionException;
 use Kernery\Main\Facades\MainHelper;
-use Kernery\Main\Facades\PageTitle;
 use Kernery\Main\Models\AppModel;
 use Kernery\Main\Supports\Action;
 use Kernery\Main\Supports\AppAvatar;
@@ -69,7 +69,7 @@ class MainServiceProvider extends ServiceProvider
             ->loadAnonymousComponents()
             ->loadAndPublishTranslations()
             ->loadMigrations();
-            
+
         app('blade.compiler')->anonymousComponentPath($this->getViewsPath() . '/native/components', 'app');
 
         $this->overridePackagesConfigs();
@@ -181,20 +181,24 @@ class MainServiceProvider extends ServiceProvider
             ]
         ]);
 
-        if (
-            $this->app->environment('local') || $this->app->environment('production')
-        ) {
+        if ($this->app->environment('local', 'production')) {
+            
+            $path = env('APP_DATABASE_DIRECTORY', db_path('database.sqlite'));
+
+            if (! is_file($path)) {
+                throw new SQLiteDatabaseConnectionException($path);
+            }
+
             $config->set([
                 'database.default' => 'sqlite',
                 'database.connections' => [
                     'sqlite' => [
                         'driver' => 'sqlite',
-                        'database' => env('APP_DATABASE_DIRECTORY', database_path('database.sqlite')),
+                        'database' => $path,
                     ],
                 ],
             ]);
         }
-
     }
 
     protected function overridePackagesConfigs(): void
@@ -232,7 +236,6 @@ class MainServiceProvider extends ServiceProvider
 
         if (! class_exists('MainHelper')) {
             $aliasLoader->alias('MainHelper', MainHelper::class);
-            $aliasLoader->alias('PageTitle', PageTitle::class);
         }
 
         if (! class_exists('AppHelper')) {

@@ -4,7 +4,7 @@ namespace Kernery\Main\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
-use Kernery\Main\Contracts\MainModel as AppModelContract;
+use Kernery\Main\Contracts\TableKeyType as KeyTypeContract;
 use Kernery\Main\Facades\MacroableModels;
 use Kernery\Main\Models\Concerns\HasMainEloquentBuilder;
 use Kernery\Main\Models\Concerns\HasUuidsOrIntegerIds;
@@ -12,7 +12,7 @@ use Kernery\Main\Models\Concerns\HasUuidsOrIntegerIds;
 /**
  * @method static \Kernery\Main\Models\AppQueryBuilder query()
  */
-class AppModel extends Model implements AppModelContract
+class AppModel extends Model implements KeyTypeContract
 {
     use HasMainEloquentBuilder;
     use HasUuidsOrIntegerIds;

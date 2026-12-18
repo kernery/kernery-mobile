@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 use InvalidArgumentException;
-use Kernery\Main\Models\MainModel;
+use Kernery\Main\Models\TableKeyType;
 use ReflectionFunction;
 
 class MacroableModels
@@ -44,7 +44,7 @@ class MacroableModels
 
         Builder::macro($name, function (...$args) use ($name, $models) {
             /**
-             * @var MainModel $this
+             * @var TableKeyType $this
              */
             $class = get_class($this->getModel());
 

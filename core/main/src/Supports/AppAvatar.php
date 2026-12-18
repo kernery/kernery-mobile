@@ -12,6 +12,7 @@ use Intervention\Image\ImageManager;
 use Intervention\Image\Interfaces\ImageInterface;
 use Intervention\Image\Typography\FontFactory;
 use InvalidArgumentException;
+use Kernery\Main\Facades\MainHelper;
 use Throwable;
 
 class AppAvatar
@@ -330,9 +331,9 @@ class AppAvatar
     {
         try {
             return (new self)->create($name)->toBase64();
-        } catch (Throwable $e) {
+        } catch (Throwable $exception) {
 
-            throw $e;
+            MainHelper::logError($exception);
         }
     }
 }
