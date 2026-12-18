@@ -2,9 +2,6 @@
 
 namespace Kernery\Main\Events;
 
-use Illuminate\Foundation\Events\Dispatchable;
+use Kernery\Main\Events\Event;
 
-class SeederPrepared extends Event
-{
-    use Dispatchable;
-}
+class SeederPrepared extends Event {}

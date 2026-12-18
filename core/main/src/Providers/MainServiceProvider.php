@@ -77,7 +77,7 @@ class MainServiceProvider extends ServiceProvider
         $this->usePhoneTimezone();
 
         $this->app->booted(function () {
-            do_action(INIT_APP_ACTION);
+            do_action(INIT_ACTION);
         });
 
         $this->configureIni();

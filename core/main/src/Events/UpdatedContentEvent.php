@@ -3,23 +3,17 @@
 namespace Kernery\Main\Events;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Events\Dispatchable;
-use Illuminate\Http\Request;
-use Illuminate\Queue\SerializesModels;
+use Kernery\Main\Events\Event;
 
 class UpdatedContentEvent extends Event
 {
-    use Dispatchable;
-    use SerializesModels;
-
     public string $screen;
 
-    public function __construct(string | Model $screen, public Request $request, public bool | Model | null $data)
-    {
-        if ($screen instanceof Model) {
-            $screen = $screen->getTable();
-        }
-
-        $this->screen = $screen;
+    public function __construct(
+        string | Model $screen,
+        public ?int $id = null,
+        public array $data = [],
+    ) {
+        $this->screen = $screen instanceof Model ? $screen->getTable() : $screen;
     }
 }
