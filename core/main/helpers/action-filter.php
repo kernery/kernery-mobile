@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Arr;
-use Kernery\Main\Facades\Action;
+use Kernery\Main\Facades\ActionHook;
 use Kernery\Main\Facades\Filter;
 
 if (! function_exists('add_filter')) {
@@ -29,7 +29,7 @@ if (! function_exists('add_action')) {
         int $priority = 20,
         int $arguments = 1
     ): void {
-        Action::addListener($hook, $callback, $priority, $arguments);
+        ActionHook::addListener($hook, $callback, $priority, $arguments);
     }
 }
 
@@ -43,7 +43,7 @@ if (! function_exists('apply_filters')) {
 if (! function_exists('do_action')) {
     function do_action(...$args): void
     {
-        Action::fire(array_shift($args), $args);
+        ActionHook::fire(array_shift($args), $args);
     }
 }
 
@@ -53,7 +53,7 @@ if (! function_exists('get_hooks')) {
         if ($isFilter) {
             $listeners = Filter::getListeners();
         } else {
-            $listeners = Action::getListeners();
+            $listeners = ActionHook::getListeners();
         }
 
         if (empty($name)) {

@@ -2,9 +2,9 @@
 
 namespace Kernery\Main\Exceptions;
 
-use Exception;
+use RuntimeException;
 
-class MissingCURLExtensionException extends Exception
+class MissingCURLExtensionException extends RuntimeException
 {
     public function __construct()
     {

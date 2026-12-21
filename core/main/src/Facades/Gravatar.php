@@ -3,12 +3,12 @@
 namespace Kernery\Main\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Kernery\Main\Supports\Action as SupportsAction;
+use Kernery\Main\Supports\Gravatar as Avatar;
 
-class Action extends Facade
+class Gravatar extends Facade
 {
     protected static function getFacadeAccessor(): string
     {
-        return SupportsAction::class;
+        return Avatar::class;
     }
 }

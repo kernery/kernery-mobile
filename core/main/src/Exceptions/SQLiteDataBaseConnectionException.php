@@ -2,9 +2,9 @@
 
 namespace Kernery\Main\Exceptions;
 
-use Exception;
+use RuntimeException;
 
-class SQLiteDatabaseConnectionException extends Exception
+class SQLiteDatabaseConnectionException extends RuntimeException
 {
     /**
      * The path to the database.

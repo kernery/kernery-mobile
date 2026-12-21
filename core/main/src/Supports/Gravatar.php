@@ -15,7 +15,7 @@ use InvalidArgumentException;
 use Kernery\Main\Facades\MainHelper;
 use Throwable;
 
-class AppAvatar
+class Gravatar
 {
     protected ?string $name = null;
 

@@ -3,12 +3,12 @@
 namespace Kernery\Main\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Kernery\Main\Supports\MacroableModels as MacroableModelsSupport;
+use Kernery\Main\Supports\MacroableModels as ModelsSupport;
 
 class MacroableModels extends Facade
 {
     protected static function getFacadeAccessor(): string
     {
-        return MacroableModelsSupport::class;
+        return ModelsSupport::class;
     }
 }

@@ -3,7 +3,6 @@
 namespace Kernery\Main\Providers;
 
 use Illuminate\Config\Repository;
-use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Database\Schema\Builder;
 use Illuminate\Foundation\AliasLoader;
 use Illuminate\Foundation\Application;
@@ -11,12 +10,11 @@ use Illuminate\Routing\ResourceRegistrar;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Schema;
-use Kernery\Main\Exceptions\Handler;
 use Kernery\Main\Exceptions\SQLiteDatabaseConnectionException;
 use Kernery\Main\Facades\MainHelper;
 use Kernery\Main\Models\AppModel;
 use Kernery\Main\Supports\Action;
-use Kernery\Main\Supports\AppAvatar;
+use Kernery\Main\Supports\Gravatar;
 use Kernery\Main\Supports\AppHelper;
 use Kernery\Main\Supports\CustomResourceRegistrar;
 use Kernery\Main\Supports\Database\Blueprint;
@@ -44,8 +42,6 @@ class MainServiceProvider extends ServiceProvider
         });
 
         $this->app->register(SettingServiceProvider::class);
-
-        $this->app->singleton(ExceptionHandler::class, Handler::class);
 
         $this->app->singleton('core.action', Action::class);
 
@@ -182,7 +178,7 @@ class MainServiceProvider extends ServiceProvider
         ]);
 
         if ($this->app->environment('local', 'production')) {
-            
+
             $path = env('APP_DATABASE_DIRECTORY', db_path('database.sqlite'));
 
             if (! is_file($path)) {
@@ -203,9 +199,9 @@ class MainServiceProvider extends ServiceProvider
 
     protected function overridePackagesConfigs(): void
     {
-        $config = $this->getConfig();
+        $this->getConfig();
 
-        $baseConfig = $this->getMainConfig();
+        $this->getMainConfig();
     }
 
     protected function registerRouteMacros(): void
@@ -241,8 +237,8 @@ class MainServiceProvider extends ServiceProvider
         if (! class_exists('AppHelper')) {
             $aliasLoader->alias('AppHelper', AppHelper::class);
         }
-        if (! class_exists('AppAvatar')) {
-            $aliasLoader->alias('AppAvatar', AppAvatar::class);
+        if (! class_exists('Gravatar')) {
+            $aliasLoader->alias('Gravatar', Gravatar::class);
         }
     }
 }

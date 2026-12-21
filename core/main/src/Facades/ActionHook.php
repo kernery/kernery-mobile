@@ -3,12 +3,12 @@
 namespace Kernery\Main\Facades;
 
 use Illuminate\Support\Facades\Facade;
-use Kernery\Main\Supports\AppAvatar as Avatar;
+use Kernery\Main\Supports\ActionHook as HookAction;
 
-class AppAvatar extends Facade
+class ActionHook extends Facade
 {
     protected static function getFacadeAccessor(): string
     {
-        return Avatar::class;
+        return HookAction::class;
     }
 }
