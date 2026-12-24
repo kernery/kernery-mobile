@@ -54,7 +54,6 @@
                 "Action": "Kernery\\Main\\Facades\\Action",
                 "AppHelper": "Kernery\\Main\\Facades\\AppHelper",
                 "MainHelper": "Kernery\\Main\\Facades\\MainHelper",
-                "MiscHelper": "Kernery\\Main\\Facades\\MiscHelper",
                 "Filter": "Kernery\\Main\\Facades\\Filter",
                 "Html": "Kernery\\Main\\Facades\\Html",
                 "MacroableModels": "Kernery\\Main\\Facades\\MacroableModels",

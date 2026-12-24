@@ -9,12 +9,10 @@ use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvi
 use Illuminate\Routing\Events\RouteMatched;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
-use Kernery\Main\Events\BeforeEditContentEvent;
 use Kernery\Main\Events\CreatedContentEvent;
 use Kernery\Main\Events\DeletedContentEvent;
 use Kernery\Main\Events\UpdatedContentEvent;
 use Kernery\Main\Http\Middleware\CoreMiddleware;
-use Kernery\Main\Listeners\BeforeEditContentListener;
 use Kernery\Main\Listeners\CreatedContentListener;
 use Kernery\Main\Listeners\DeletedContentListener;
 use Kernery\Main\Listeners\UpdatedContentListener;
@@ -31,10 +29,7 @@ class EventServiceProvider extends ServiceProvider
         ],
         DeletedContentEvent::class => [
             DeletedContentListener::class,
-        ],
-        BeforeEditContentEvent::class => [
-            BeforeEditContentListener::class,
-        ],
+        ]
     ];
 
     public function boot(): void
