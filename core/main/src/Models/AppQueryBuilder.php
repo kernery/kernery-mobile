@@ -17,9 +17,9 @@ class AppQueryBuilder extends Builder
         return '\\\\\\';
     }
 
-    public function wherePublished($column = 'status'): static
+    public function whereActive($column = 'status'): static
     {
-        $this->where($column, MainStatusEnum::PUBLISHED);
+        $this->where($column, MainStatusEnum::ACTIVE);
 
         return $this;
     }
@@ -28,6 +28,6 @@ class AppQueryBuilder extends Builder
     {
         $data = parent::get($columns);
 
-        return apply_filters('model_after_execute_get', $data, $this->getModel(), $columns);
+        return apply_filters(MODEL_AFTER_EXECUTE_GET, $data, $this->getModel(), $columns);
     }
 }

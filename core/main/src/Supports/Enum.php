@@ -69,7 +69,7 @@ abstract class Enum implements CastsAttributes, JsonSerializable
             unset($result['__default']);
         }
 
-        return apply_filters(APP_FILTER_ENUM_ARRAY, $result, get_called_class());
+        return apply_filters(FILTER_ENUM_ARRAY, $result, get_called_class());
     }
 
     /**
@@ -136,7 +136,7 @@ abstract class Enum implements CastsAttributes, JsonSerializable
 
         $label = Lang::has($key) ? trans($key) : $value;
 
-        return apply_filters(APP_FILTER_ENUM_LABEL, $label, get_called_class());
+        return apply_filters(FILTER_ENUM_LABEL, $label, get_called_class());
     }
 
     /**
@@ -198,7 +198,7 @@ abstract class Enum implements CastsAttributes, JsonSerializable
 
     public function toHtml()
     {
-        return new HtmlString(apply_filters(APP_FILTER_ENUM_HTML, $this->value, get_called_class()));
+        return new HtmlString(apply_filters(FILTER_ENUM_HTML, $this->value, get_called_class()));
     }
 
     public function get($model, string $key, $value, array $attributes): self

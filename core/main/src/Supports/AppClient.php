@@ -29,7 +29,7 @@ final class AppClient
     public function __construct(
         private readonly Filesystem $files
     ) {
-        $this->coreDataFilePath = ui_path('api.json');
+        $this->coreDataFilePath = ui_path('config.json');
         $this->parseDataFromCoreDataFile();
     }
 

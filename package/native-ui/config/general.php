@@ -65,11 +65,11 @@ return [
 
     'events' => [],
 
-    'public_native_ui_name' => env('APP_NATIVE_UI_PUBLIC_NAME'),
+    'native_ui_public_name' => env('NATIVE_UI_PUBLIC_NAME'),
 
     'templates' => [
         'default' => 'Default',
     ],
 
-    'apply_safe_area_in_mobile' => env('APPLY_SAFE_AREA_IN_MOBILE', true),
+    'safe_area_in_mobile' => env('SAFE_AREA_IN_MOBILE', true),
 ];

@@ -327,7 +327,7 @@ class Gravatar
         );
     }
 
-    public static function createBase64Image(?string $name): string
+    public static function createBase64Image(?string $name)
     {
         try {
             return (new self)->create($name)->toBase64();

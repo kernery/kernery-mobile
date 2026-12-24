@@ -9,7 +9,7 @@ if (! defined('FILTER_ENUM_ARRAY')) {
 }
 
 if (! defined('FILTER_ENUM_LABEL')) {
-    define('ILTER_ENUM_LABEL', 'filter_enum_label');
+    define('FILTER_ENUM_LABEL', 'filter_enum_label');
 }
 
 if (! defined('FILTER_ENUM_HTML')) {
@@ -54,4 +54,8 @@ if (! defined('FILTER_GROUP_PUBLIC_ROUTE')) {
 
 if (! defined('APP_HOMEPAGE_URL')) {
     define('APP_HOMEPAGE_URL', 'app_homepage_url');
+}
+
+if (! defined('MODEL_AFTER_EXECUTE_GET')) {
+    define('MODEL_AFTER_EXECUTE_GET', 'model_after_execute_get');
 }

@@ -110,9 +110,7 @@ class AppHelper
         $clearCacheService->clearFrameworkCache();
         $clearCacheService->clearBootstrapCache();
         $clearCacheService->clearRoutesCache();
-        $clearCacheService->clearPurifier();
-        $clearCacheService->clearDebugbar();
-
+        
         return true;
     }
 }
